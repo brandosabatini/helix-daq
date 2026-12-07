@@ -10,11 +10,11 @@ Reference: SantaLucia, J. Jr. (1998). *A unified view of polymer, dumbbell, and 
 
 ## CpG density and methylation
 
-`evaluate_chromatin_state` applies a project-defined index:
+`evaluate_chromatin_state` applies a project-defined index based on the observed CpG count relative to half the sequence length:
 
-`silencing_index = (CpG_count / sequence_length) × methylation_ratio × 10`
+`silencing_index = (CpG_count / max(sequence_length / 2, 1)) × methylation_ratio`
 
-The threshold of `0.25` and the derived relative transcription score are demonstration choices. They are not calibrated against experimental data, do not account for promoter context or chromatin marks, and are not a model of real gene regulation. The literature reference in the README introduces DNA methylation and epigenetic memory; it does not validate this project's formula.
+This normalization is intended to keep tandem CpG-repeat examples within a bounded range. The threshold of `0.25` and the derived relative transcription score are demonstration choices. They are not calibrated against experimental data, do not account for promoter context or chromatin marks, and are not a model of real gene regulation. The literature reference in the README introduces DNA methylation and epigenetic memory; it does not validate this project's formula.
 
 Reference: Bird, A. (2002). *DNA methylation patterns and epigenetic memory*. Genes & Development 16(1), 6–21. https://doi.org/10.1101/gad.947102
 
