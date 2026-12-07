@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use HelixDAQ, please cite this software prototype."
+title: "HelixDAQ: Thermodynamic & Epigenetic Genomic Stream Engine"
+authors:
+  - family-names: Sabatini
+    given-names: Brando Marzio
+version: 0.1.0
+license: GPL-3.0-only
+type: software
