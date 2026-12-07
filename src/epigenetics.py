@@ -58,7 +58,11 @@ def evaluate_chromatin_state(sequence: str, methylation_ratio: float) -> Dict[st
         raise ValueError("methylation_ratio must be between 0.0 and 1.0")
     cpg_count = sequence.count("CG")
     cpg_density = cpg_count / max(len(sequence), 1)
-    index = round(cpg_density * methylation_ratio * 10, 4)
+    # Use non-overlapping CpG sites to avoid counting the shared C/G base
+    # repeatedly in synthetic CpG tandem-repeat examples.
+    cpg_sites = sequence.count("CG")
+    cpg_fraction = cpg_sites / max(len(sequence) / 2, 1)
+    index = round(cpg_fraction * methylation_ratio, 4)
     silenced = index > 0.25
     return {
         "cpg_count": cpg_count,
